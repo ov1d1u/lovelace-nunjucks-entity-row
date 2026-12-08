@@ -1,3 +1,10 @@
+## [4.4.0](https://github.com/ov1d1u/lovelace-nunjucks-entity-row/compare/v4.3.0...v4.4.0) (2026-12-08)
+
+
+### ⭐ New Features
+
+* add button_appearance option for button style ([9492706](https://github.com/ov1d1u/lovelace-nunjucks-entity-row/commit/949270603c19b1a7bac33ebb24846a3c2be83d5e))
+
 ## [4.3.0](https://github.com/ov1d1u/lovelace-nunjucks-entity-row/compare/v4.2.1...v4.3.0) (2026-11-13)
 
 

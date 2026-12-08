@@ -32,6 +32,21 @@ function buttonAppearance(value: unknown): string {
   return BUTTON_APPEARANCES.has(appearance) ? appearance : "plain";
 }
 
+// Home Assistant 2026.7 renamed ha-button sizes from small/medium/large to s/m/l.
+// Use whichever name the installed ha-button styles, so the button matches
+// native rows on both older and newer releases.
+let smallButtonSize: string | undefined;
+
+function buttonSize(): string {
+  if (smallButtonSize) return smallButtonSize;
+  const element = customElements.get("ha-button") as any;
+  if (!element) return "s";
+  const styles = [element.styles ?? []].flat(Infinity);
+  const cssText = styles.map((style) => style?.cssText ?? "").join("\n");
+  smallButtonSize = /size="small"/.test(cssText) && !/size="s"/.test(cssText) ? "small" : "s";
+  return smallButtonSize;
+}
+
 class NunjucksEntityRow extends LitElement {
   @property() _config;
   @property() hass;
@@ -389,7 +404,7 @@ class NunjucksEntityRow extends LitElement {
                 .hass=${this.hass} 
                 @click=${() => buttonAction(this.config.button_action, this.config.entity?.trim())}
                 appearance=${buttonAppearance(this.config.button_appearance)}
-                size="small"
+                size=${buttonSize()}
                 .disabled=${entity.state === "unavailable"}
               >
                 ${this.config.button === true ? this.hass.localize?.("ui.card.button.press") : this.config.button}

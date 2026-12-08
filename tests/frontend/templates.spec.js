@@ -558,3 +558,18 @@ test('button_appearance sets the button style and falls back to plain', async ({
   });
   expect(results).toEqual(['plain', 'filled', 'outlined', 'accent', 'plain', 'filled']);
 });
+
+test('button size uses the size name the installed ha-button supports', async ({ page }) => {
+  const sizes = await page.evaluate(async () => {
+    const row = await window.mountRow({ entity: 'light.test', button: 'Press' });
+    const size = () => row.shadowRoot.querySelector('.state > ha-button').getAttribute('size');
+    const before = size();
+    customElements.define('ha-button', class extends HTMLElement {
+      static styles = [{ cssText: ':host([size="small"]) .button { height: 32px; }' }];
+    });
+    row.setConfig({ entity: 'light.test', button: 'Press again' });
+    await row.updateComplete;
+    return { before, legacy: size() };
+  });
+  expect(sizes).toEqual({ before: 's', legacy: 'small' });
+});

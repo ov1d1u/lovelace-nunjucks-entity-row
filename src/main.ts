@@ -8,6 +8,8 @@ import { renderConfiguration, hasConfigurationTemplates } from "./helpers/templa
 import { stateActive } from "./helpers/common/entity/state_active";
 import { computeCssColor } from "./helpers/common/entity/compute_color";
 
+const BUTTON_APPEARANCES = new Set(["plain", "filled", "outlined", "accent"]);
+
 function textColor(value: unknown): string | undefined {
   const color = typeof value === "string" ? value.trim() : "";
   return color && color !== "none" ? computeCssColor(color) : undefined;
@@ -23,6 +25,11 @@ function progressPercent(value: unknown): number | undefined {
   const number = typeof value === "number" ? value : parseFloat(String(value).trim());
   if (!Number.isFinite(number)) return undefined;
   return Math.min(100, Math.max(0, number));
+}
+
+function buttonAppearance(value: unknown): string {
+  const appearance = typeof value === "string" ? value.trim().toLowerCase() : "";
+  return BUTTON_APPEARANCES.has(appearance) ? appearance : "plain";
 }
 
 class NunjucksEntityRow extends LitElement {
@@ -381,7 +388,7 @@ class NunjucksEntityRow extends LitElement {
             ? html`<ha-button 
                 .hass=${this.hass} 
                 @click=${() => buttonAction(this.config.button_action, this.config.entity?.trim())}
-                appearance="plain"
+                appearance=${buttonAppearance(this.config.button_appearance)}
                 size="small"
                 .disabled=${entity.state === "unavailable"}
               >
@@ -418,7 +425,7 @@ class NunjucksEntityRow extends LitElement {
         .secondary {
           color: var(--secondary-text-color);
         }
-        .state > ha-button {
+        .state > ha-button[appearance="plain"] {
           margin-right: -0.57em;
           margin-inline-end: -0.57em;
           margin-inline-start: initial;

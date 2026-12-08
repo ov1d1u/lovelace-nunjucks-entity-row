@@ -544,3 +544,17 @@ test('taps on the progress bar use the secondary action entity', async ({ page }
   });
   expect(entity).toBe('sensor.other');
 });
+
+test('button_appearance sets the button style and falls back to plain', async ({ page }) => {
+  const results = await page.evaluate(async () => {
+    const row = await window.mountRow({ entity: 'light.test', button: 'Press' });
+    const results = [];
+    for (const appearance of [undefined, 'filled', ' Outlined ', 'accent', 'bogus', "{{ 'filled' if is_state('light.test', 'off') else 'plain' }}"]) {
+      row.setConfig({ entity: 'light.test', button: 'Press', button_appearance: appearance });
+      await row.updateComplete;
+      results.push(row.shadowRoot.querySelector('.state > ha-button').getAttribute('appearance'));
+    }
+    return results;
+  });
+  expect(results).toEqual(['plain', 'filled', 'outlined', 'accent', 'plain', 'filled']);
+});

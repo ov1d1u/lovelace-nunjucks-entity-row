@@ -3,7 +3,7 @@ import { renderTemplate } from "ha-nunjucks";
 const OPTIONS = new Set([
   "icon", "active", "name", "secondary", "secondary_name", "state",
   "state_display", "condition", "hidden", "image", "entity", "color", "toggle",
-  "button", "tap_action", "hold_action", "double_tap_action", "button_action",
+  "button", "button_appearance", "tap_action", "hold_action", "double_tap_action", "button_action",
   "icon_tap_action", "icon_hold_action", "icon_double_tap_action",
   "state_tap_action", "state_hold_action", "state_double_tap_action",
   "action_entity", "secondary_entity", "secondary_action_entity",

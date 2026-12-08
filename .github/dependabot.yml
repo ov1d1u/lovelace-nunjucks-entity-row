@@ -1,21 +1,43 @@
-# To get started with Dependabot version updates, you'll need to specify which
-# package ecosystems to update and where the package manifests are located.
-# Please see the documentation for all configuration options:
+# Dependabot version updates.
 # https://docs.github.com/code-security/dependabot/dependabot-version-updates/configuration-options-for-the-dependabot.yml-file
+# PRs target the default branch (master); the "chore(deps)" prefix keeps them
+# out of release-note bumps unless the release rules say otherwise.
 
 version: 2
 updates:
-  - package-ecosystem: "npm"
-    directory: "/"
+  - package-ecosystem: npm
+    directory: /
     schedule:
-      interval: "daily"
-    target-branch: "dev"
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 10
+    cooldown:
+      default-days: 3
     commit-message:
-      prefix: "chore(deps)"
-  - package-ecosystem: 'github-actions'
-    directory: '/'
+      prefix: chore(deps)
+    groups:
+      build-tooling:
+        dependency-type: development
+        update-types: [minor, patch]
+      runtime:
+        dependency-type: production
+        update-types: [minor, patch]
+
+  - package-ecosystem: github-actions
+    directory: /
     schedule:
-      interval: 'weekly'
-    target-branch: 'dev'
+      interval: weekly
+      day: monday
     commit-message:
-      prefix: "chore(deps)"
+      prefix: chore(deps)
+    groups:
+      actions:
+        patterns: ["*"]
+
+  # Python test tooling (ha-testcontainer) for the Home Assistant visual tests.
+  - package-ecosystem: pip
+    directory: /
+    schedule:
+      interval: monthly
+    commit-message:
+      prefix: chore(deps)

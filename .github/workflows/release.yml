@@ -187,6 +187,8 @@ jobs:
 
       - name: Notify linked issues and pull requests
         if: ${{ !inputs.dry_run && steps.version.outputs.new_version != '' && steps.version.outputs.prerelease != 'true' }}
+        # Best effort: commits merged from upstream reference PRs this fork cannot comment on.
+        continue-on-error: true
         uses: apexskier/github-release-commenter@e7813a9625eabd79a875b4bc4046cfcae377ab34 # v1.4.1
         with:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -195,6 +197,8 @@ jobs:
 
       - name: Notify linked issues and pull requests for recovered release
         if: ${{ !inputs.dry_run && inputs.recover_release && steps.recovery.outputs.prerelease != 'true' }}
+        # Best effort: commits merged from upstream reference PRs this fork cannot comment on.
+        continue-on-error: true
         uses: apexskier/github-release-commenter@e7813a9625eabd79a875b4bc4046cfcae377ab34 # v1.4.1
         with:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

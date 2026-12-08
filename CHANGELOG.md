@@ -1,3 +1,10 @@
+### [4.4.1](https://github.com/ov1d1u/lovelace-nunjucks-entity-row/compare/v4.4.0...v4.4.1) (2026-12-08)
+
+
+### 🐞 Bug Fixes
+
+* match native button row size on Home Assistant 2026.7+ ([b22532e](https://github.com/ov1d1u/lovelace-nunjucks-entity-row/commit/b22532e0ac83003a2ee3ff5d95d0dd84414e6fa6))
+
 ## [4.4.0](https://github.com/ov1d1u/lovelace-nunjucks-entity-row/compare/v4.3.0...v4.4.0) (2026-12-08)
 
 

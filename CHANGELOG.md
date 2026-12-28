@@ -1,3 +1,10 @@
+### [4.4.2](https://github.com/ov1d1u/lovelace-nunjucks-entity-row/compare/v4.4.1...v4.4.2) (2026-12-28)
+
+
+### 📦 Dependency Upgrades
+
+* update ha-nunjucks to 1.8.0 ([e4e3259](https://github.com/ov1d1u/lovelace-nunjucks-entity-row/commit/e4e32590d5f190facd29e7168f82da8aab5a103a))
+
 ### [4.4.1](https://github.com/ov1d1u/lovelace-nunjucks-entity-row/compare/v4.4.0...v4.4.1) (2026-12-08)
 
 

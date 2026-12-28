@@ -31,8 +31,12 @@ test.beforeEach(async ({ page }) => {
         connected: true,
         sendMessagePromise: async (message) => {
           window.messages.push(message);
+          if (message.type === 'config/label_registry/list') {
+            return [{ label_id: 'test_label', name: 'Test label', description: null }];
+          }
           return message.type === 'repairs/list_issues' ? { issues: [] } : [];
         },
+        addEventListener: () => {},
         subscribeEvents: async () => () => {},
         subscribeMessage: async (_callback, message) => {
           window.messages.push(message);
@@ -136,6 +140,28 @@ test('configuration replacement clears stale values and supports hass arriving l
     return { before, omitted: !Object.hasOwn(row.config, 'name'), visibility: window.visibility, rejected };
   });
   expect(result).toEqual({ before: 'Old', omitted: true, visibility: [true, true], rejected: true });
+});
+
+test('templates refresh when a lazily fetched registry arrives', async ({ page }) => {
+  await page.evaluate(() => window.mountRow({ entity: 'light.test', name: '{{ label_name("test_label") }}' }));
+  await expect.poll(() => page.evaluate(() => window.row.config.name)).toBe('Test label');
+  const updates = await page.evaluate(async () => {
+    const notify = async () => {
+      const before = window.row.config;
+      window.dispatchEvent(new Event('ha-nunjucks-registry-updated'));
+      await window.row.updateComplete;
+      return window.row.config !== before;
+    };
+    const connected = await notify();
+    window.row.remove();
+    const detached = await notify();
+    document.body.append(window.row);
+    const reconnected = await notify();
+    window.row.setConfig({ name: 'Static' });
+    await window.row.updateComplete;
+    return { connected, detached, reconnected, static: await notify() };
+  });
+  expect(updates).toEqual({ connected: true, detached: false, reconnected: true, static: false });
 });
 
 test('minute refresh stops on disconnect, restarts once and is absent for static rows', async ({ page }) => {

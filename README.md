@@ -104,7 +104,7 @@ Taps on the progress bar run the secondary area actions (see `secondary_action_e
 
 ## Templates and migration
 
-Templates are rendered in the browser by [ha-nunjucks](https://github.com/Nerwyn/ha-nunjucks), using the current Home Assistant frontend data. They update on `hass` changes and every 60 seconds while the row is connected. No backend template subscriptions are used.
+Templates are rendered in the browser by [ha-nunjucks](https://github.com/Nerwyn/ha-nunjucks), using the current Home Assistant frontend data. They update on `hass` changes and every 60 seconds while the row is connected. Templates that need label, repair issue, or config entry data also update as soon as ha-nunjucks has fetched it. No backend template subscriptions are used.
 
 This is a breaking migration from template-entity-row:
 

@@ -37,7 +37,7 @@
     "@babel/core": "$@babel/core"
   },
   "dependencies": {
-    "ha-nunjucks": "^1.7.9",
+    "ha-nunjucks": "^1.8.0",
     "lit": "^3.3.3"
   },
   "allowScripts": {

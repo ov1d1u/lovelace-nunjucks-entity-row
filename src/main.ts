@@ -1,4 +1,5 @@
 import { LitElement, html, css, PropertyValues } from "lit";
+import { REGISTRY_UPDATED } from "ha-nunjucks";
 import { property } from "lit/decorators.js";
 import { classMap } from "lit/directives/class-map.js";
 import { styleMap } from "lit/directives/style-map.js";
@@ -59,6 +60,7 @@ class NunjucksEntityRow extends LitElement {
   private _infoActionEvents = ["mousedown", "touchstart", "click", "keydown", "contextmenu"];
 
   private _refreshTimer?: ReturnType<typeof setInterval>;
+  private _refresh = () => this.requestUpdate();
   private _hasTemplates = false;
   private _styleObserver?: MutationObserver;
 
@@ -72,7 +74,7 @@ class NunjucksEntityRow extends LitElement {
     this._config = structuredClone(config);
     this.config = undefined;
     this._hasTemplates = hasConfigurationTemplates(this._config);
-    this._syncRefreshTimer();
+    this._syncRefresh();
   }
 
   protected willUpdate(changedProperties: PropertyValues) {
@@ -84,11 +86,14 @@ class NunjucksEntityRow extends LitElement {
     }
   }
 
-  private _syncRefreshTimer() {
+  private _syncRefresh() {
     clearInterval(this._refreshTimer);
     this._refreshTimer = undefined;
+    window.removeEventListener(REGISTRY_UPDATED, this._refresh);
     if (this.isConnected && this._hasTemplates) {
-      this._refreshTimer = setInterval(() => this.requestUpdate(), 60_000);
+      this._refreshTimer = setInterval(this._refresh, 60_000);
+      // ha-nunjucks fetches registries (labels, issues, config entries) on first use.
+      window.addEventListener(REGISTRY_UPDATED, this._refresh);
     }
   }
 
@@ -222,7 +227,7 @@ class NunjucksEntityRow extends LitElement {
 
   connectedCallback() {
     super.connectedCallback();
-    this._syncRefreshTimer();
+    this._syncRefresh();
     this._observeInjectedStyles();
     this.requestUpdate();
   }
@@ -250,8 +255,7 @@ class NunjucksEntityRow extends LitElement {
   }
 
   disconnectedCallback() {
-    clearInterval(this._refreshTimer);
-    this._refreshTimer = undefined;
+    this._syncRefresh();
     this._styleObserver?.disconnect();
     this._styleObserver = undefined;
     this._unbindInfoActionHandler(this.shadowRoot?.querySelector(".info"));

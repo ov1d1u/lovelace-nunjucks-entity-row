@@ -15,6 +15,11 @@ updates:
       default-days: 3
     commit-message:
       prefix: chore(deps)
+    ignore:
+      # rollup-plugin-esbuild (6.2.1) does not accept Rollup 5 as a peer, so
+      # npm ci fails. Remove once it does, or once the plugin is replaced.
+      - dependency-name: rollup
+        update-types: ["version-update:semver-major"]
     groups:
       build-tooling:
         dependency-type: development
